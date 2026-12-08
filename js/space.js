@@ -238,7 +238,7 @@ export function createSpace(canvas, state) {
   // ice = ice, mottling, cracks | lava = crust, warm crust, glow | earth/ocean = deep sea, forest, desert, shallows
   const earth = makePlanet({ id: 'earth', name: 'EARTH', sub: 'ORIGIN · MARSEILLE', type: 2, r: 6, pos: V(0, 0, 0),
     c1: '#0a2550', c2: '#2f4b24', c3: '#b48d5c', c4: '#1e6f8e', sea: 0.08, lights: new THREE.Color(1.6, 1.0, 0.45),
-    atmo: '#4c9bff', sunset: '#ff8a4c', atmoK: 0.9, atmoI: 1.5, shell: 1.12, scale: 1.5, seed: V(3.1, 7.4, 1.9),
+    atmo: '#4c9bff', sunset: '#ff8a4c', atmoK: 0.8, atmoI: 1.2, shell: 1.12, scale: 1.5, seed: V(3.1, 7.4, 1.9),
     clouds: true, cloudSeed: V(11, 4, 7), cover: 0.0, tilt: 0.41, spin: 0.025 });
   const moon = makePlanet({ id: 'moon', name: 'MOON', sub: 'NATURAL SATELLITE', type: 0, r: 1.5, pos: V(-15, 5, -12),
     c1: '#4c4a47', c2: '#a29f99', c3: '#d9d5cd', crater: 0.6, mare: 1, airless: 0.7, scale: 2.0, spin: 0.01 });
@@ -254,7 +254,7 @@ export function createSpace(canvas, state) {
     c1: '#0e0b0a', c2: '#2f241e', c3: new THREE.Color(2.4, 0.6, 0.12), airless: 0.3, atmo: '#ff5a1f', atmoK: 0.4, atmoI: 0.5, shell: 1.12, scale: 1.6, spin: 0.05 });
   const now = makePlanet({ id: 'now', name: 'GPMM-26', sub: 'OCEAN WORLD · CURRENT POSITION', type: 5, r: 5.6, pos: V(-12, -6, -420),
     c1: '#062a48', c2: '#2c5a2a', c3: '#d6c493', c4: '#16a0a6', sea: 0.3, lights: new THREE.Color(0.7, 1.4, 1.6),
-    atmo: '#5fd0f0', sunset: '#ff9a66', atmoK: 0.8, atmoI: 1.3, shell: 1.12, scale: 1.6, seed: V(8.3, 2.2, 5.7),
+    atmo: '#5fd0f0', sunset: '#ff9a66', atmoK: 0.75, atmoI: 1.15, shell: 1.12, scale: 1.6, seed: V(8.3, 2.2, 5.7),
     clouds: true, cloudSeed: V(3, 17, 9), cover: -0.05, spin: 0.03 });
 
   /* Glowing points helper */
