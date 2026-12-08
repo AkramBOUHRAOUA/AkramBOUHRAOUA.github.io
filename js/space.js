@@ -173,8 +173,14 @@ export function createSpace(canvas, state) {
       uniforms: {
         uType: { value: o.type }, uC1: { value: C(o.c1) }, uC2: { value: C(o.c2) },
         uC3: { value: o.c3 instanceof THREE.Color ? o.c3 : C(o.c3) }, uC4: { value: C(o.c4 || '#000000') },
-        uScale: { value: o.scale || 1.6 }, uSeed: { value: V(Math.random() * 50, Math.random() * 50, Math.random() * 50) },
+        uScale: { value: o.scale || 1.6 }, uSeed: { value: o.seed || V(Math.random() * 50, Math.random() * 50, Math.random() * 50) },
         uSun: { value: SUN }, uAtmo: { value: C(o.atmo || '#000000') }, uAtmoK: { value: o.atmoK ?? 0.6 }, uTime,
+        uSunset: { value: C(o.sunset || o.atmo || '#000000') },
+        uCrater: { value: o.crater ?? 0 }, uMare: { value: o.mare ?? 0 }, uCaps: { value: o.caps ?? 0 },
+        uSea: { value: o.sea ?? 0.08 }, uAirless: { value: o.airless ?? 0 },
+        uLights: { value: o.lights || new THREE.Color(0, 0, 0) },
+        uClouds: { value: o.clouds ? 1 : 0 }, uCloudRot: { value: 0 }, uCloudSeed: { value: o.cloudSeed || V(11, 4, 7) }, uCloudCover: { value: o.cover ?? 0 },
+        uRing: { value: 0 }, uRingN: { value: V(0, 1, 0) }, uCenter: { value: (o.pos || V()).clone() }, uRingR: { value: new THREE.Vector2(1, 2) },
       },
     });
   }
@@ -188,7 +194,7 @@ export function createSpace(canvas, state) {
     if (o.clouds) {
       clouds = new THREE.Mesh(new THREE.SphereGeometry(o.r * 1.012, seg[0], seg[1]), new THREE.ShaderMaterial({
         vertexShader: S.planetVert, fragmentShader: S.cloudFrag,
-        uniforms: { uSun: { value: SUN }, uTime, uSeed: { value: V(11, 4, 7) } },
+        uniforms: { uSun: { value: SUN }, uTime, uSeed: { value: o.cloudSeed || V(11, 4, 7) }, uCover: { value: o.cover ?? 0 } },
         transparent: true, depthWrite: false,
       }));
       spinner.add(clouds);
@@ -199,7 +205,7 @@ export function createSpace(canvas, state) {
         vertexShader: S.atmoVert, fragmentShader: S.atmoFrag,
         uniforms: {
           uCenter: { value: o.pos.clone() }, uR: { value: o.r }, uShell: { value: shell },
-          uColor: { value: C(o.atmo) }, uSun: { value: SUN }, uIntensity: { value: o.atmoI ?? 1.2 },
+          uColor: { value: C(o.atmo) }, uSunset: { value: C(o.sunset || o.atmo) }, uSun: { value: SUN }, uIntensity: { value: o.atmoI ?? 1.2 },
         },
         side: THREE.BackSide, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
       })));
@@ -210,12 +216,17 @@ export function createSpace(canvas, state) {
         vertexShader: S.ringVert, fragmentShader: S.ringFrag,
         uniforms: {
           uInner: { value: inner }, uOuter: { value: outer }, uC1: { value: C(o.ring[0]) }, uC2: { value: C(o.ring[1]) },
-          uSun: { value: SUN }, uCenter: { value: o.pos.clone() }, uPR: { value: o.r },
+          uSun: { value: SUN }, uCenter: { value: o.pos.clone() }, uPR: { value: o.r }, uN: { value: V(0, 0, 1) },
         },
         transparent: true, depthWrite: false, side: THREE.DoubleSide,
       }));
       ring.rotation.set(-Math.PI / 2 + 0.42, 0, 0.25);
       group.add(ring);
+      // the ring casts its shadow on the planet
+      const n = V(0, 0, 1).applyEuler(ring.rotation);
+      ring.material.uniforms.uN.value.copy(n);
+      const u = surf.material.uniforms;
+      u.uRing.value = 1; u.uRingN.value.copy(n); u.uRingR.value.set(inner, outer);
     }
     const body = { ...o, group, spinner, surf, clouds };
     surf.userData.body = body;
@@ -223,21 +234,28 @@ export function createSpace(canvas, state) {
     return body;
   }
 
+  // c1..c4 per type: rocky = dark plains, highlands, fresh ejecta | gas = zones, belts, cream, storm
+  // ice = ice, mottling, cracks | lava = crust, warm crust, glow | earth/ocean = deep sea, forest, desert, shallows
   const earth = makePlanet({ id: 'earth', name: 'EARTH', sub: 'ORIGIN · MARSEILLE', type: 2, r: 6, pos: V(0, 0, 0),
-    c1: '#0d4a80', c2: '#3d5a29', c3: '#8c7a52', atmo: '#4c9bff', atmoK: 1.0, atmoI: 1.5, shell: 1.18, scale: 1.5, clouds: true, tilt: 0.41, spin: 0.025 });
+    c1: '#0a2550', c2: '#2f4b24', c3: '#b48d5c', c4: '#1e6f8e', sea: 0.08, lights: new THREE.Color(1.6, 1.0, 0.45),
+    atmo: '#4c9bff', sunset: '#ff8a4c', atmoK: 0.9, atmoI: 1.5, shell: 1.12, scale: 1.5, seed: V(3.1, 7.4, 1.9),
+    clouds: true, cloudSeed: V(11, 4, 7), cover: 0.0, tilt: 0.41, spin: 0.025 });
   const moon = makePlanet({ id: 'moon', name: 'MOON', sub: 'NATURAL SATELLITE', type: 0, r: 1.5, pos: V(-15, 5, -12),
-    c1: '#4a4948', c2: '#9a9894', c3: '#2f2e2d', scale: 2.4, spin: 0.01 });
+    c1: '#4c4a47', c2: '#a29f99', c3: '#d9d5cd', crater: 0.6, mare: 1, airless: 0.7, scale: 2.0, spin: 0.01 });
   const amu = makePlanet({ id: 'amu', name: 'AMU-23', sub: 'ROCKY WORLD · 2023', type: 0, r: 4.2, pos: V(-46, 10, -90),
-    c1: '#5e2413', c2: '#c0623a', c3: '#e8ae7c', atmo: '#ff8c5a', atmoK: 0.5, atmoI: 0.9, shell: 1.1, scale: 1.8, spin: 0.03 });
+    c1: '#4a2315', c2: '#b3633b', c3: '#d6a070', crater: 0.4, mare: 0.8, caps: 1, airless: 0.25,
+    atmo: '#ff9d6e', sunset: '#ffb48a', atmoK: 0.35, atmoI: 0.7, shell: 1.07, scale: 1.8, spin: 0.03 });
   const bmg = makePlanet({ id: 'bmg', name: 'BMG-24', sub: 'GAS GIANT · 2024', type: 1, r: 8, pos: V(38, -8, -175),
-    c1: '#c9a46a', c2: '#7a5634', c3: '#efe2c2', c4: '#b5462b', atmo: '#ffd59a', atmoK: 0.45, atmoI: 0.9, shell: 1.08,
-    ring: ['#e2cda4', '#8d7556'], spin: 0.045, tilt: 0.15 });
+    c1: '#c7a26c', c2: '#80593a', c3: '#efe3c8', c4: '#b5502f', atmo: '#ffd59a', atmoK: 0.35, atmoI: 0.8, shell: 1.06,
+    scale: 1.0, ring: ['#e3d0aa', '#8a7458'], spin: 0.045, tilt: 0.15 });
   const lis = makePlanet({ id: 'lis', name: 'LIS-26', sub: 'ICE WORLD · DISTRIBUTED NODES', type: 3, r: 4.6, pos: V(-30, 14, -265),
-    c1: '#d7ebff', c2: '#5f8fcf', c3: '#ffffff', atmo: '#7fd7ff', atmoK: 0.9, atmoI: 1.3, shell: 1.16, scale: 1.5, spin: 0.02 });
+    c1: '#c9d3dc', c2: '#ab9880', c3: '#7d4529', airless: 0.3, atmo: '#7fd7ff', atmoK: 0.4, atmoI: 0.7, shell: 1.1, scale: 1.4, spin: 0.02 });
   const obm = makePlanet({ id: 'obm', name: 'OBM-26', sub: 'LAVA MOON · SUMMER 2026', type: 4, r: 2.4, pos: V(28, 2, -335),
-    c1: '#120a08', c2: '#3a2219', c3: new THREE.Color(2.4, 0.6, 0.12), atmo: '#ff5a1f', atmoK: 0.5, atmoI: 0.55, shell: 1.14, scale: 2.0, spin: 0.05 });
+    c1: '#0e0b0a', c2: '#2f241e', c3: new THREE.Color(2.4, 0.6, 0.12), airless: 0.3, atmo: '#ff5a1f', atmoK: 0.4, atmoI: 0.5, shell: 1.12, scale: 1.6, spin: 0.05 });
   const now = makePlanet({ id: 'now', name: 'GPMM-26', sub: 'OCEAN WORLD · CURRENT POSITION', type: 5, r: 5.6, pos: V(-12, -6, -420),
-    c1: '#05303b', c2: '#0f7480', c3: '#d6c493', atmo: '#5ff0e0', atmoK: 0.9, atmoI: 1.3, shell: 1.16, scale: 1.6, spin: 0.03 });
+    c1: '#062a48', c2: '#2c5a2a', c3: '#d6c493', c4: '#16a0a6', sea: 0.3, lights: new THREE.Color(0.7, 1.4, 1.6),
+    atmo: '#5fd0f0', sunset: '#ff9a66', atmoK: 0.8, atmoI: 1.3, shell: 1.12, scale: 1.6, seed: V(8.3, 2.2, 5.7),
+    clouds: true, cloudSeed: V(3, 17, 9), cover: -0.05, spin: 0.03 });
 
   /* Glowing points helper */
   function glowPoints(positions, colors, size, { blink = 0, phases = null } = {}) {
@@ -332,7 +350,7 @@ export function createSpace(canvas, state) {
     g.add(glowPoints(p, c, 0.32, { blink: 1, phases: ph }));
     const moons = [[1.0, '#9a9a9a', 2.6, 0.18], [0.7, '#b98d64', 3.3, -0.12]].map(([r, col, d, sp], i) => {
       const pivot = new THREE.Group(); pivot.rotation.x = 0.4 + i * 0.5; now.group.add(pivot);
-      const m = new THREE.Mesh(new THREE.SphereGeometry(r, 48, 32), planetMaterial({ type: 0, c1: '#2c2a29', c2: col, c3: '#e6e1d9', scale: 3 }));
+      const m = new THREE.Mesh(new THREE.SphereGeometry(r, 48, 32), planetMaterial({ type: 0, c1: '#2c2a29', c2: col, c3: '#e6e1d9', crater: 0.6, mare: 0.5, airless: 0.7, scale: 2.4 }));
       m.position.x = now.r * d; pivot.add(m);
       return { pivot, sp };
     });
@@ -583,7 +601,8 @@ export function createSpace(canvas, state) {
     sky.position.copy(camPos);
 
     // Bodies
-    bodies.forEach(b => { b.spinner.rotation.y += dt * (b.spin || 0.02) * (reduce ? 0.3 : 1); if (b.clouds) b.clouds.rotation.y += dt * 0.01; });
+    bodies.forEach(b => { b.spinner.rotation.y += dt * (b.spin || 0.02) * (reduce ? 0.3 : 1);
+      if (b.clouds) { b.clouds.rotation.y += dt * 0.01; b.surf.material.uniforms.uCloudRot.value = b.clouds.rotation.y; } });
     net.update(dt, t);
     station.update(dt);
     belt.update(camPos.z);
