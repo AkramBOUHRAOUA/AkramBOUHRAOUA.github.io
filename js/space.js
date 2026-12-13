@@ -236,23 +236,23 @@ export function createSpace(canvas, state) {
 
   // c1..c4 per type: rocky = dark plains, highlands, fresh ejecta | gas = zones, belts, cream, storm
   // ice = ice, mottling, cracks | lava = crust, warm crust, glow | earth/ocean = deep sea, forest, desert, shallows
-  const earth = makePlanet({ id: 'earth', name: 'EARTH', sub: 'ORIGIN · MARSEILLE', type: 2, r: 6, pos: V(0, 0, 0),
+  const earth = makePlanet({ id: 'earth', name: 'Earth', sub: 'Where it starts: Algeria', type: 2, r: 6, pos: V(0, 0, 0),
     c1: '#0a2550', c2: '#2f4b24', c3: '#b48d5c', c4: '#1e6f8e', sea: 0.08, lights: new THREE.Color(1.6, 1.0, 0.45),
     atmo: '#4c9bff', sunset: '#ff8a4c', atmoK: 0.8, atmoI: 1.2, shell: 1.12, scale: 1.5, seed: V(3.1, 7.4, 1.9),
     clouds: true, cloudSeed: V(11, 4, 7), cover: 0.0, tilt: 0.41, spin: 0.025 });
-  const moon = makePlanet({ id: 'moon', name: 'MOON', sub: 'NATURAL SATELLITE', type: 0, r: 1.5, pos: V(-15, 5, -12),
+  const moon = makePlanet({ id: 'moon', name: 'The Moon', sub: '', type: 0, r: 1.5, pos: V(-15, 5, -12),
     c1: '#4c4a47', c2: '#a29f99', c3: '#d9d5cd', crater: 0.6, mare: 1, airless: 0.7, scale: 2.0, spin: 0.01 });
-  const amu = makePlanet({ id: 'amu', name: 'AMU-23', sub: 'ROCKY WORLD · 2023', type: 0, r: 4.2, pos: V(-46, 10, -90),
+  const amu = makePlanet({ id: 'amu', name: 'Aix-Marseille University', sub: 'Bachelor, 2023 to 2026', type: 0, r: 4.2, pos: V(-46, 10, -90),
     c1: '#4a2315', c2: '#b3633b', c3: '#d6a070', crater: 0.4, mare: 0.8, caps: 1, airless: 0.25,
     atmo: '#ff9d6e', sunset: '#ffb48a', atmoK: 0.35, atmoI: 0.7, shell: 1.07, scale: 1.8, spin: 0.03 });
-  const bmg = makePlanet({ id: 'bmg', name: 'BMG-24', sub: 'GAS GIANT · 2024', type: 1, r: 8, pos: V(38, -8, -175),
+  const bmg = makePlanet({ id: 'bmg', name: 'BMGRAPHIC', sub: 'Developer, 2024 to 2026', type: 1, r: 8, pos: V(38, -8, -175),
     c1: '#c7a26c', c2: '#80593a', c3: '#efe3c8', c4: '#b5502f', atmo: '#ffd59a', atmoK: 0.35, atmoI: 0.8, shell: 1.06,
     scale: 1.0, ring: ['#e3d0aa', '#8a7458'], spin: 0.045, tilt: 0.15 });
-  const lis = makePlanet({ id: 'lis', name: 'LIS-26', sub: 'ICE WORLD · DISTRIBUTED NODES', type: 3, r: 4.6, pos: V(-30, 14, -265),
+  const lis = makePlanet({ id: 'lis', name: 'LIS laboratory', sub: 'Research internship, 2026', type: 3, r: 4.6, pos: V(-30, 14, -265),
     c1: '#c9d3dc', c2: '#ab9880', c3: '#7d4529', airless: 0.3, atmo: '#7fd7ff', atmoK: 0.4, atmoI: 0.7, shell: 1.1, scale: 1.4, spin: 0.02 });
-  const obm = makePlanet({ id: 'obm', name: 'OBM-26', sub: 'LAVA MOON · SUMMER 2026', type: 4, r: 2.4, pos: V(28, 2, -335),
+  const obm = makePlanet({ id: 'obm', name: 'Restaurant OBM', sub: 'Summer job, 2026', type: 4, r: 2.4, pos: V(28, 2, -335),
     c1: '#0e0b0a', c2: '#2f241e', c3: new THREE.Color(2.4, 0.6, 0.12), airless: 0.3, atmo: '#ff5a1f', atmoK: 0.4, atmoI: 0.5, shell: 1.12, scale: 1.6, spin: 0.05 });
-  const now = makePlanet({ id: 'now', name: 'GPMM-26', sub: 'OCEAN WORLD · CURRENT POSITION', type: 5, r: 5.6, pos: V(-12, -6, -420),
+  const now = makePlanet({ id: 'now', name: 'Port of Marseille Fos', sub: 'Apprentice since September 2026', type: 5, r: 5.6, pos: V(-12, -6, -420),
     c1: '#062a48', c2: '#2c5a2a', c3: '#d6c493', c4: '#16a0a6', sea: 0.3, lights: new THREE.Color(0.7, 1.4, 1.6),
     atmo: '#5fd0f0', sunset: '#ff9a66', atmoK: 0.75, atmoI: 1.15, shell: 1.12, scale: 1.6, seed: V(8.3, 2.2, 5.7),
     clouds: true, cloudSeed: V(3, 17, 9), cover: -0.05, spin: 0.03 });
@@ -453,7 +453,7 @@ export function createSpace(canvas, state) {
     disk.rotation.set(-Math.PI / 2, 0, 0); disk.rotateY(0.1);
     group.add(disk);
     group.add(sprite(new THREE.Color(1.0, 0.45, 0.18), R * 26, 0.35));
-    const body = { id: 'bh', name: 'EVENT HORIZON', sub: 'CONTACT', r: R * 3.4, pos, group, surf: horizon };
+    const body = { id: 'bh', name: 'Contact', sub: '', r: R * 3.4, pos, group, surf: horizon };
     horizon.userData.body = body; pickables.push(horizon);
     const tmp = V(0, 0, 0);
     return {
@@ -467,15 +467,15 @@ export function createSpace(canvas, state) {
   // target appears on screen (fraction of width/height from centre) on wide and on portrait screens.
   const KF = {
     origin:   { body: earth, dir: V(0.62, 0.2, 1), k: 3.2, off: [0.25, -0.16], offM: [0.02, 0.2] },
-    briefing: { target: V(-7, 2.5, -6), dir: V(-0.35, 0.4, 1), dist: 36, off: [0.22, 0.02], offM: [0, 0.22], name: 'EARTH–MOON SYSTEM', sub: 'MISSION BRIEFING' },
+    briefing: { target: V(-7, 2.5, -6), dir: V(-0.35, 0.4, 1), dist: 36, off: [0.22, 0.02], offM: [0, 0.22], name: 'About me', sub: '' },
     amu:      { body: amu, dir: V(0.55, 0.2, 1), k: 3.5, off: [0.24, 0], offM: [0, 0.2] },
     bmg:      { body: bmg, dir: V(0.35, 0.3, 1), k: 4.6, off: [0.22, 0], offM: [0, 0.2] },
     lis:      { body: lis, dir: V(0.6, 0.15, 1), k: 4.4, off: [0.24, 0], offM: [0, 0.2] },
     obm:      { body: obm, dir: V(0.45, 0.25, 1), k: 3.8, off: [0.24, 0], offM: [0, 0.2] },
     now:      { body: now, dir: V(0.5, 0.2, 1), k: 4.3, off: [0.24, 0], offM: [0, 0.2] },
-    'belt-in':  { cam: V(0, 1.5, -455), target: V(0, 0, -560), off: [0, 0], offM: [0, 0], name: 'PROJECT BELT', sub: '12 OBJECTS + 1 FLAGSHIP' },
-    'belt-out': { cam: V(1.5, -1, -650), target: V(3, 3, -760), off: [0, 0], offM: [0, 0], name: 'PROJECT BELT', sub: 'LEAVING THE BELT' },
-    sky:      { cam: V(0, 4, -700), target: V(0, 4, -790), off: [0, 0], offM: [0, 0.05], name: 'SKILL CONSTELLATION', sub: '6 CLUSTERS' },
+    'belt-in':  { cam: V(0, 1.5, -455), target: V(0, 0, -560), off: [0, 0], offM: [0, 0], name: 'Projects', sub: '' },
+    'belt-out': { cam: V(1.5, -1, -650), target: V(3, 3, -760), off: [0, 0], offM: [0, 0], name: 'Projects', sub: '' },
+    sky:      { cam: V(0, 4, -700), target: V(0, 4, -790), off: [0, 0], offM: [0, 0.05], name: 'Toolkit', sub: '' },
     horizon:  { body: bh.body, dir: V(0.12, 0.17, 1), dist: 56, off: [0.24, 0.02], offM: [0, 0.22] },
   };
 

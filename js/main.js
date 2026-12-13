@@ -1,5 +1,5 @@
 /* ============================================================
-   Akram Bouhraoua: Mission AB-26 (interface layer)
+   Akram Bouhraoua, portfolio (interface layer)
    ============================================================ */
 import { SpaceAudio } from './audio.js';
 
@@ -58,81 +58,31 @@ let space = null;
 
 /* ---------- Projects ---------- */
 const grid = $('#projects');
-grid.innerHTML = PROJECTS.map((p, i) => `
-  <a class="card frame reveal" data-cat="${p.cat}" href="${GH}${p.repo}" target="_blank" rel="noopener" data-cursor="Inspect">
-    <div class="card__top mono"><span>OBJ-${String(i + 1).padStart(2, '0')} · ${p.tag}</span><span class="card__arrow">↗</span></div>
+grid.innerHTML = PROJECTS.map(p => `
+  <li class="project" data-cat="${p.cat}"><a href="${GH}${p.repo}" target="_blank" rel="noopener">
     <h3>${p.title}</h3>
     <p>${p.desc}</p>
-    <div class="chips">${p.stack.map(s => `<span>${s}</span>`).join('')}</div>
-  </a>`).join('');
+    <p class="stack">${p.stack.join(', ')}</p>
+  </a></li>`).join('');
 
 $$('.filter').forEach(btn => btn.addEventListener('click', () => {
   $$('.filter').forEach(b => b.classList.toggle('is-active', b === btn));
   const f = btn.dataset.filter;
-  $$('.card', grid).forEach(c => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.cat !== f));
+  $$('.project', grid).forEach(c => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.cat !== f));
   computeStops();
 }));
-
-if (!touch && !reduce) {
-  grid.addEventListener('pointermove', e => {
-    const card = e.target.closest('.card'); if (!card) return;
-    const r = card.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-    card.style.setProperty('--mx', `${x * 100}%`); card.style.setProperty('--my', `${y * 100}%`);
-    card.style.transform = `perspective(900px) rotateX(${(0.5 - y) * 6}deg) rotateY(${(x - 0.5) * 8}deg) translateZ(0)`;
-  });
-  grid.addEventListener('pointerout', e => {
-    const card = e.target.closest('.card');
-    if (card && !card.contains(e.relatedTarget)) card.style.transform = '';
-  });
-}
 
 /* ---------- Text effects ---------- */
 $$('.split').forEach(el => {
   el.innerHTML = [...el.textContent].map((c, i) => `<span class="ch" style="transition-delay:${0.1 + i * 0.05}s">${c}</span>`).join('');
 });
 
-const GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+=<>/\\[]{}';
-function scramble(el) {
-  if (reduce || el.dataset.done) return;
-  el.dataset.done = '1';
-  const final = el.textContent;
-  el.setAttribute('aria-label', final);
-  const ends = [...final].map(() => 8 + Math.random() * 26);
-  let f = 0;
-  const tick = () => {
-    f++;
-    let out = '', done = true;
-    for (let i = 0; i < final.length; i++) {
-      const ch = final[i];
-      if (ch === ' ' || f >= ends[i]) out += ch;
-      else { out += GLYPHS[(Math.random() * GLYPHS.length) | 0]; done = false; }
-    }
-    el.textContent = out;
-    if (!done) requestAnimationFrame(tick);
-  };
-  tick();
-}
-
 const io = new IntersectionObserver(entries => entries.forEach(en => {
   if (!en.isIntersecting) return;
   en.target.classList.add('is-in');
-  if (en.target.matches('[data-scramble]')) scramble(en.target);
-  $$('[data-scramble]', en.target).forEach(scramble);
   io.unobserve(en.target);
 }), { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
 
-const counterIO = new IntersectionObserver(entries => entries.forEach(en => {
-  if (!en.isIntersecting) return;
-  const el = en.target, target = +el.dataset.count, suffix = el.dataset.suffix || '';
-  const t0 = performance.now(), dur = 1500;
-  const tick = now => {
-    const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 4);
-    el.textContent = Math.round(target * e) + (k === 1 ? suffix : '');
-    if (k < 1) requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick); counterIO.unobserve(el);
-}), { threshold: 0.6 });
 
 /* ---------- Route: scroll position → position along the journey ---------- */
 const stopEls = $$('[data-stop]');
@@ -182,7 +132,7 @@ addEventListener('load', computeStops);
 /* ---------- Flight plan ---------- */
 const plan = $('#plan');
 plan.innerHTML = `<span class="plan__rail"><b id="planFill"></b></span>` + stopEls.map((el, i) =>
-  `<a href="#" class="plan__item" data-i="${i}" data-cursor="Warp"><span class="plan__label mono">${el.dataset.label}</span><span class="plan__dot"></span></a>`).join('');
+  `<a href="#" class="plan__item" data-i="${i}"><span class="plan__label">${el.dataset.label}</span><span class="plan__dot"></span></a>`).join('');
 const planItems = $$('.plan__item', plan);
 const planFill = $('#planFill');
 planItems.forEach((a, i) => a.addEventListener('click', e => {
@@ -215,51 +165,20 @@ function paintSound() {
 }
 soundBtn.addEventListener('click', () => { audio.toggle(); paintSound(); });
 
-/* ---------- Cursor ---------- */
-const cursor = $('#cursor'), cursorDot = $('#cursorDot'), cursorLabel = $('#cursorLabel');
-const cur = { x: innerWidth / 2, y: innerHeight / 2, tx: innerWidth / 2, ty: innerHeight / 2, label: '' };
-if (!touch) {
-  document.documentElement.classList.add('has-cursor');
-  addEventListener('pointermove', e => { cur.tx = e.clientX; cur.ty = e.clientY; }, { passive: true });
-  document.addEventListener('pointerover', e => {
-    const el = e.target.closest('a, button, [data-cursor]');
-    if (el) { cur.label = el.dataset.cursor || 'Open'; audio.blip(); }
-  });
-  document.addEventListener('pointerout', e => {
-    const el = e.target.closest('a, button, [data-cursor]');
-    if (el && !el.contains(e.relatedTarget)) cur.label = '';
-  });
-  document.addEventListener('pointerdown', () => cursor.classList.add('is-down'));
-  document.addEventListener('pointerup', () => cursor.classList.remove('is-down'));
-}
-
 /* Click a planet to travel to it */
 const BODY_STOP = { earth: 'origin', moon: 'briefing', amu: 'amu', bmg: 'bmg', lis: 'lis', obm: 'obm', now: 'now', bh: 'horizon' };
 document.addEventListener('click', e => {
-  if (!space?.hover || e.target.closest('a, button, .panel, .feature, .card, .skill, .contact__links')) return;
+  if (!space?.hover || e.target.closest('a, button, .panel, .feature, .projects, .filters, .contact__links')) return;
   const s = state.stops.find(x => x.id === BODY_STOP[space.hover.id]);
   if (s) { audio.blip(); glideTo(s.y, true); }
 });
 
 /* ---------- HUD loop ---------- */
 const tag = $('#tag'), tagName = $('#tagName'), tagSub = $('#tagSub');
-const tBody = $('#tBody'), tVel = $('#tVel'), tDist = $('#tDist'), tClock = $('#tClock'), tStatus = $('#tStatus');
 let launchedAt = 0, lastHud = 0, lastChime = -1, lastScroll = scrollY, scrollSpeed = 0;
-const pad = n => String(n).padStart(2, '0');
 
 function hud(now) {
   requestAnimationFrame(hud);
-  // cursor
-  if (!touch) {
-    cur.x += (cur.tx - cur.x) * 0.2; cur.y += (cur.ty - cur.y) * 0.2;
-    cursor.style.transform = `translate3d(${cur.x}px, ${cur.y}px, 0)`;
-    cursorDot.style.transform = `translate3d(${cur.tx}px, ${cur.ty}px, 0)`;
-    const scan = !cur.label && space?.hover ? `Travel · ${space.hover.name}` : '';
-    const label = cur.label || scan;
-    cursor.classList.toggle('is-active', !!label);
-    if (cursorLabel.textContent !== label) cursorLabel.textContent = label;
-  }
-
   const u = space ? space.u : state.u;
   scrollSpeed += (Math.abs(scrollY - lastScroll) - scrollSpeed) * 0.1; lastScroll = scrollY;
   const speed = space ? space.speed : scrollSpeed;
@@ -268,7 +187,10 @@ function hud(now) {
   // tag
   if (space && space.tag.visible && space.tag.dwell > 0.05) {
     tag.style.opacity = space.tag.dwell;
-    tag.style.transform = `translate3d(${space.tag.x}px, ${space.tag.y}px, 0)`;
+    // near the right edge the name goes on the left of the planet so it isn't cut off
+    const flip = space.tag.x > innerWidth - 300;
+    tag.classList.toggle('is-flipped', flip);
+    tag.style.transform = `translate3d(${flip ? space.tag.x - tag.offsetWidth : space.tag.x}px, ${space.tag.y}px, 0)`;
     if (tagName.textContent !== space.tag.name) { tagName.textContent = space.tag.name; tagSub.textContent = space.tag.sub; }
   } else tag.style.opacity = 0;
 
@@ -278,22 +200,6 @@ function hud(now) {
 
   if (now - lastHud < 90) return;
   lastHud = now;
-  const st = state.stops[clamp(ni, 0, state.stops.length - 1)];
-  const name = space?.tag.name || st?.el.dataset.label || '';
-  if (tBody.textContent !== name) tBody.textContent = name;
-  const c = clamp(speed / 140, 0, 0.999);
-  tVel.textContent = c > 0.9 ? 'WARP' : `${c.toFixed(2)} c`;
-  tDist.textContent = `${(u * 0.87).toFixed(2)} ly`;
-  const near = nearestStop(scrollY), ahead = stopAhead(scrollY, nav.dir);
-  const status = near.stop && near.dist < 12 ? 'orbit' : ahead.stop && ahead.dist < zoneAhead(ahead.stop) ? 'approach' : 'cruise';
-  if (tStatus.dataset.s !== status) {
-    tStatus.dataset.s = status;
-    tStatus.textContent = status === 'orbit' ? 'In orbit · read' : status === 'approach' ? 'Approaching' : 'Cruising';
-  }
-  if (launchedAt) {
-    const s = Math.floor((now - launchedAt) / 1000);
-    tClock.textContent = `T+${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
-  }
   // flight plan
   const map = stopToPlan();
   const active = map[clamp(ni, 0, map.length - 1)];
@@ -424,16 +330,12 @@ document.addEventListener('click', e => {
 });
 
 /* ---------- Loading gate & launch ---------- */
-const gate = $('#gate'), gateCount = $('#gateCount'), gateBar = $('#gateBar'), gateStatus = $('#gateStatus');
-const STATUSES = ['Calibrating navigation', 'Generating nebula', 'Forming planets', 'Plotting trajectory', 'Ready for launch'];
+const gate = $('#gate'), gateBar = $('#gateBar');
 let loadP = 0, ready = false;
 (function gateTick() {
   const cap = ready ? 100 : 88;
   loadP = Math.min(cap, loadP + Math.max(0.5, (cap - loadP) * 0.06));
-  gateCount.textContent = String(Math.floor(loadP)).padStart(3, '0');
   gateBar.style.transform = `scaleX(${loadP / 100})`;
-  const st = STATUSES[Math.min(STATUSES.length - 1, Math.floor(loadP / 100 * (STATUSES.length - 1)))];
-  if (gateStatus.textContent !== st) gateStatus.textContent = st;
   if (loadP >= 100) { gate.classList.add('is-ready'); $('[data-sound="on"]', gate).focus({ preventScroll: true }); return; }
   requestAnimationFrame(gateTick);
 })();
@@ -441,7 +343,6 @@ let loadP = 0, ready = false;
 function launch(withSound) {
   if (launchedAt) return;
   launchedAt = performance.now();
-  cur.label = '';
   scrollTo(0, 0);
   if (withSound) { audio.start(); audio.whoosh(); }
   paintSound();
@@ -452,7 +353,6 @@ function launch(withSound) {
   setTimeout(() => {
     document.body.classList.add('is-ready');
     $$('.reveal').forEach(el => io.observe(el));
-    $$('[data-count]').forEach(el => counterIO.observe(el));
   }, space && !reduce ? 1900 : 200);
 }
 $$('[data-sound]', gate).forEach(b => b.addEventListener('click', () => launch(b.dataset.sound === 'on')));
