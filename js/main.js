@@ -58,19 +58,18 @@ let space = null;
 
 /* ---------- Projects ---------- */
 const grid = $('#projects');
-grid.innerHTML = PROJECTS.map(p => `
-  <li class="project" data-cat="${p.cat}"><a href="${GH}${p.repo}" target="_blank" rel="noopener">
-    <h3>${p.title}</h3>
-    <p>${p.desc}</p>
-    <p class="stack">${p.stack.join(', ')}</p>
-  </a></li>`).join('');
-
-$$('.filter').forEach(btn => btn.addEventListener('click', () => {
-  $$('.filter').forEach(b => b.classList.toggle('is-active', b === btn));
-  const f = btn.dataset.filter;
-  $$('.project', grid).forEach(c => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.cat !== f));
-  computeStops();
-}));
+const GROUPS = [['systems', 'Systems and research'], ['software', 'Software engineering'], ['web', 'Web'], ['data', 'Data and AI']];
+grid.innerHTML = GROUPS.map(([cat, name]) => `
+  <section class="index__group">
+    <h3 class="index__name">${name}</h3>
+    <ul>${PROJECTS.filter(p => p.cat === cat).map(p => `
+      <li><a href="${GH}${p.repo}" target="_blank" rel="noopener">
+        <span class="index__title">${p.title}</span>
+        <span class="index__desc">${p.desc}</span>
+        <span class="index__stack">${p.stack.join(', ')}</span>
+      </a></li>`).join('')}
+    </ul>
+  </section>`).join('');
 
 /* ---------- Text effects ---------- */
 $$('.split').forEach(el => {
@@ -168,7 +167,7 @@ soundBtn.addEventListener('click', () => { audio.toggle(); paintSound(); });
 /* Click a planet to travel to it */
 const BODY_STOP = { earth: 'origin', moon: 'briefing', amu: 'amu', bmg: 'bmg', lis: 'lis', obm: 'obm', now: 'now', bh: 'horizon' };
 document.addEventListener('click', e => {
-  if (!space?.hover || e.target.closest('a, button, .panel, .feature, .projects, .filters, .contact__links')) return;
+  if (!space?.hover || e.target.closest('a, button, .panel, .flagship, .index, .contact__inner')) return;
   const s = state.stops.find(x => x.id === BODY_STOP[space.hover.id]);
   if (s) { audio.blip(); glideTo(s.y, true); }
 });

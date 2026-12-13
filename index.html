@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400..700&family=Newsreader:ital,opsz,wght@0,6..72,300..600;1,6..72,300..500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script type="importmap">
   { "imports": {
@@ -27,6 +27,7 @@
 
   <canvas id="space" aria-hidden="true"></canvas>
   <div class="vignette" aria-hidden="true"></div>
+  <div class="scrim" aria-hidden="true"></div>
 
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
     <div class="gate__inner">
@@ -68,112 +69,103 @@
           <span class="line"><span class="split">Akram</span></span>
           <span class="line"><span class="split">Bouhraoua</span></span>
         </h2>
-        <p class="hero__lead reveal">I'm an Algerian computer science student in the engineering apprenticeship at Polytech Marseille. Three weeks out of six, I build business applications at the Port of Marseille Fos.</p>
-        <a href="#about" class="hero__next reveal">Scroll down to start the flight</a>
+        <p class="hero__lead reveal">Algerian computer science student on the engineering apprenticeship at Polytech Marseille. Three weeks out of six, I build business applications at the Port of Marseille Fos.</p>
+        <a href="#about" class="hero__next reveal">Scroll to start the flight</a>
       </div>
     </section>
 
     <section class="stop" id="about" data-stop="briefing" data-label="About me">
-      <div class="panel reveal">
-        <h2 class="h2">About me</h2>
-        <p class="lead">I like systems that hold up in real use: an order that goes from a customer's cart to a printing press without anyone touching it, or a distributed algorithm that still agrees when some of its machines fail.</p>
-        <p>I finished my bachelor's in computer science at Aix-Marseille University in 2026, then joined the engineering programme at Polytech Marseille as an apprentice. Since September 2026 I've been building apps with Microsoft Power Platform at the Grand Port Maritime de Marseille.</p>
-        <p>Before that I built and ran the online print shop of BMGRAPHIC, a print agency, and spent a spring at the LIS laboratory working on fault tolerance in distributed systems.</p>
-        <p>I speak Arabic, French and English.</p>
+      <div class="plate panel reveal">
+        <h2 class="plate__title">I like systems that hold up in real use.</h2>
+        <p class="plate__text">An order that goes from a customer's cart to a printing press without anyone touching it. A distributed algorithm that still agrees when some of its machines fail. That's the kind of software I want to build.</p>
+        <p class="plate__text">I finished my bachelor's in computer science at Aix-Marseille University in 2026, then joined the engineering programme at Polytech Marseille as an apprentice. I speak Arabic, French and English.</p>
       </div>
     </section>
 
     <div id="path">
       <section class="stop leg" data-stop="amu" data-label="2023">
-        <article class="panel reveal">
-          <p class="meta">2023 to 2026</p>
-          <h2 class="h3">Bachelor's degree in computer science</h2>
-          <p class="org">Aix-Marseille University</p>
-          <p>Three years of foundations: algorithms, databases, web programming, compilers, operating systems, networks, security and AI.</p>
+        <article class="plate panel reveal">
+          <p class="plate__when">2023 to 2026</p>
+          <h2 class="plate__title">Bachelor's degree in computer science</h2>
+          <p class="plate__org">Aix-Marseille University</p>
+          <p class="plate__text">Three years of foundations: algorithms, databases, web programming, compilers, operating systems, networks, security and AI.</p>
         </article>
       </section>
 
       <section class="stop leg" data-stop="bmg" data-label="2024">
-        <article class="panel reveal">
-          <p class="meta">2024 to 2026</p>
-          <h2 class="h3">Back-end and API developer</h2>
-          <p class="org">BMGRAPHIC, Marseille</p>
-          <p>My first real users. Small web tools in Python (Flask) and JavaScript, Odoo servers, then a complete online print shop connected to the Realisaprint production API. Customers order, pay, and the print job leaves on its own.</p>
+        <article class="plate panel reveal">
+          <p class="plate__when">2024 to 2026</p>
+          <h2 class="plate__title">Back-end and API developer</h2>
+          <p class="plate__org">BMGRAPHIC, Marseille</p>
+          <p class="plate__text">My first real users. Small web tools in Python and JavaScript, Odoo servers, then a complete online print shop connected to the Realisaprint production API. Customers order and pay, and the print job leaves on its own.</p>
         </article>
       </section>
 
       <section class="stop leg" data-stop="lis" data-label="LIS">
-        <article class="panel reveal">
-          <p class="meta">April to June 2026</p>
-          <h2 class="h3">Research intern, algorithms and systems</h2>
-          <p class="org">LIS laboratory, Aix-Marseille University</p>
-          <p>Graph theory and algorithmic modelling for distributed systems: fault tolerance in t-resilient models, and the geometric resolution of k-set agreement with simplicial complexes.</p>
-          <p class="note">The satellites around this planet are a small version of it: some nodes fail and turn red, and the messages find another way round.</p>
+        <article class="plate panel reveal">
+          <p class="plate__when">April to June 2026</p>
+          <h2 class="plate__title">Research intern, algorithms and systems</h2>
+          <p class="plate__org">LIS laboratory, Aix-Marseille University</p>
+          <p class="plate__text">Graph theory and algorithmic modelling for distributed systems: fault tolerance in t-resilient models, and the geometric resolution of k-set agreement with simplicial complexes.</p>
+          <p class="plate__aside">The satellites around this planet are a small version of it: some nodes fail and turn red, and the messages find another way round.</p>
         </article>
       </section>
 
       <section class="stop leg" data-stop="obm" data-label="Summer 26">
-        <article class="panel reveal">
-          <p class="meta">Summer 2026</p>
-          <h2 class="h3">Restaurant team member</h2>
-          <p class="org">Restaurant OBM, Marseille</p>
-          <p>Service, till, prep and stock at peak hours. A small, very hot kitchen where I learned to stay calm and keep the team moving.</p>
+        <article class="plate panel reveal">
+          <p class="plate__when">Summer 2026</p>
+          <h2 class="plate__title">Restaurant team member</h2>
+          <p class="plate__org">Restaurant OBM, Marseille</p>
+          <p class="plate__text">Service, till, prep and stock at peak hours. A small, very hot kitchen where I learned to stay calm and keep the team moving.</p>
         </article>
       </section>
 
       <section class="stop leg" data-stop="now" data-label="Now">
-        <article class="panel reveal">
-          <p class="meta"><span class="now-dot" aria-hidden="true"></span>Since September 2026</p>
-          <h2 class="h3">Power Platform developer, apprentice</h2>
-          <p class="org">Grand Port Maritime de Marseille</p>
-          <p>Business apps and automations with Microsoft Power Platform for one of Europe's largest ports.</p>
-          <h3 class="h4">Computer science engineering degree</h3>
-          <p class="org">Polytech Marseille, 2026 to 2029</p>
-          <p>Alternating between school and the port, three weeks at a time.</p>
+        <article class="plate panel reveal">
+          <p class="plate__when"><span class="now-dot" aria-hidden="true"></span>Since September 2026</p>
+          <h2 class="plate__title">Power Platform developer, apprentice</h2>
+          <p class="plate__org">Grand Port Maritime de Marseille</p>
+          <p class="plate__text">Business apps and automations with Microsoft Power Platform for one of Europe's largest ports, alternating with the engineering degree at Polytech Marseille until 2029.</p>
         </article>
       </section>
     </div>
 
     <section class="stop work" id="work" data-stop="belt-in" data-stop-end="belt-out" data-label="Projects">
-      <div class="work__head panel reveal">
-        <h2 class="h2">Projects</h2>
-        <p class="lead">One project in production, and the course and personal projects that taught me the most. Each one links to its code on GitHub.</p>
-      </div>
+      <div class="work__inner">
+        <h2 class="section-title panel reveal">Projects</h2>
 
-      <article class="feature reveal">
-        <p class="meta"><span class="now-dot" aria-hidden="true"></span>In production</p>
-        <h3>BMGRAPHIC online print shop</h3>
-        <p class="feature__lead">Customers configure a print product, upload their files and pay online. The order then goes to the printer by itself.</p>
-        <ul class="feature__points">
-          <li>Node.js and Express back end with SQLite, in Docker behind Caddy</li>
-          <li>Live catalogue and prices from the Realisaprint API, automatic orders, print files sent over FTP, status tracking</li>
-          <li>Mollie payments, with invoices pushed to Invoice Ninja</li>
-          <li>An admin area for orders, product photos, videos and file checks</li>
-          <li>Hardened server, upload limits and encrypted nightly backups</li>
-        </ul>
-        <p class="stack">Node.js, Express, SQLite, Docker, REST APIs, payments</p>
-        <div class="links">
-          <a class="btn btn--main" href="https://bmgraphic.fr" target="_blank" rel="noopener">Visit bmgraphic.fr</a>
-          <a class="btn" href="https://github.com/AkramBOUHRAOUA/bmgraphic-site" target="_blank" rel="noopener">Read the source code</a>
-        </div>
-      </article>
+        <article class="flagship reveal">
+          <a class="flagship__shot" href="https://bmgraphic.fr" target="_blank" rel="noopener">
+            <img src="img/bmgraphic.webp" alt="The home page of bmgraphic.fr, the online print shop I built" width="1440" height="790" loading="lazy">
+          </a>
+          <div class="flagship__text">
+            <p class="plate__when"><span class="now-dot" aria-hidden="true"></span>In production</p>
+            <h3 class="flagship__title">BMGRAPHIC online print shop</h3>
+            <p class="plate__text">Customers configure a print product, upload their files and pay online. The order then goes to the printer by itself.</p>
+            <ul class="flagship__points">
+              <li>Node.js and Express back end with SQLite, in Docker</li>
+              <li>Live catalogue and prices from the Realisaprint API, automatic orders, print files sent over FTP</li>
+              <li>Mollie payments, invoices pushed to Invoice Ninja</li>
+              <li>Admin area for orders, product photos and file checks</li>
+              <li>Hardened server and encrypted nightly backups</li>
+            </ul>
+            <div class="links">
+              <a class="btn btn--main" href="https://bmgraphic.fr" target="_blank" rel="noopener">Visit bmgraphic.fr</a>
+              <a class="btn" href="https://github.com/AkramBOUHRAOUA/bmgraphic-site" target="_blank" rel="noopener">Read the code</a>
+            </div>
+          </div>
+        </article>
 
-      <div class="filters reveal" role="group" aria-label="Show projects by kind">
-        <button class="filter is-active" data-filter="all">All</button>
-        <button class="filter" data-filter="systems">Systems</button>
-        <button class="filter" data-filter="web">Web</button>
-        <button class="filter" data-filter="data">Data and AI</button>
-        <button class="filter" data-filter="software">Software</button>
+        <div class="index reveal" id="projects"></div>
       </div>
-      <ul class="projects" id="projects"></ul>
     </section>
 
     <section class="stop skills-stop" id="skills" data-stop="sky" data-label="Toolkit">
-      <div class="panel panel--wide reveal">
-        <h2 class="h2">Toolkit</h2>
+      <div class="plate plate--wide panel reveal">
+        <h2 class="section-title">Toolkit</h2>
         <dl class="toolkit">
           <div><dt>Languages</dt><dd>Python, Java, C, JavaScript, SQL, HTML and CSS</dd></div>
-          <div><dt>Web and back end</dt><dd>Node.js, Express, Flask, React, REST APIs, Tailwind</dd></div>
+          <div><dt>Web and back end</dt><dd>Node.js, Express, Flask, React, REST APIs</dd></div>
           <div><dt>Systems</dt><dd>Linux, Docker, Git, Caddy, sockets, threads, NASM</dd></div>
           <div><dt>Data and AI</dt><dd>pandas, scikit-learn, NLP, data visualisation</dd></div>
           <div><dt>Business apps</dt><dd>Microsoft Power Platform, Odoo, Invoice Ninja</dd></div>
@@ -184,13 +176,12 @@
 
     <section class="stop contact" id="contact" data-stop="horizon" data-label="Contact">
       <div class="contact__inner">
-        <h2 class="contact__title reveal">Contact</h2>
-        <p class="contact__lead reveal">Email is the quickest way to reach me.</p>
-        <ul class="contact__links reveal">
-          <li><a href="mailto:akrambouhraoua123@gmail.com"><span>Email</span>akrambouhraoua123@gmail.com</a></li>
-          <li><a href="https://www.linkedin.com/in/akram-bouhraoua-a011543a9/" target="_blank" rel="noopener"><span>LinkedIn</span>akram-bouhraoua</a></li>
-          <li><a href="https://github.com/AkramBOUHRAOUA" target="_blank" rel="noopener"><span>GitHub</span>AkramBOUHRAOUA</a></li>
-        </ul>
+        <p class="contact__lead reveal">Looking for an apprentice, an intern or a developer? Write to me.</p>
+        <a class="contact__mail reveal" href="mailto:akrambouhraoua123@gmail.com">akrambouhraoua123@<wbr>gmail.com</a>
+        <p class="contact__links reveal">
+          <a href="https://www.linkedin.com/in/akram-bouhraoua-a011543a9/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/AkramBOUHRAOUA" target="_blank" rel="noopener">GitHub</a>
+        </p>
         <footer class="footer">
           <span>© <span id="year">2026</span> Akram Bouhraoua</span>
           <a href="#top">Back to Earth</a>
