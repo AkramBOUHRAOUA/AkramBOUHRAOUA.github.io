@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Akram Bouhraoua, full-stack developer</title>
-  <meta name="description" content="Akram Bouhraoua, full-stack developer and engineering apprentice at Polytech Marseille. Web applications end to end, from the database to the server they run on.">
+  <meta name="description" content="Akram Bouhraoua, full-stack developer and engineering apprentice at Polytech Marseille. Web applications end to end, from the interface to the server they run on.">
   <meta property="og:title" content="Akram Bouhraoua, full-stack developer">
-  <meta property="og:description" content="Web applications end to end, from the database to the server they run on.">
+  <meta property="og:description" content="Web applications end to end, from the interface to the server they run on.">
   <meta property="og:image" content="https://akrambouhraoua.github.io/img/bmgraphic.webp">
   <meta name="theme-color" content="#191c31">
   <meta name="color-scheme" content="dark">
@@ -16,36 +16,41 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to my work</a>
+  <canvas class="field" id="field" aria-hidden="true"></canvas>
 
-  <header class="top wrap">
-    <a class="top__name" href="#">Akram Bouhraoua</a>
-    <nav class="top__nav" aria-label="Sections">
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="#about">About</a>
-      <a href="#contact">Contact</a>
-    </nav>
+  <header class="top" id="top">
+    <div class="top__inner wrap">
+      <a class="top__name" href="#">Akram Bouhraoua</a>
+      <nav class="top__nav" id="nav" aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <span class="top__mark" aria-hidden="true"></span>
+      </nav>
+    </div>
   </header>
 
   <main>
     <section class="hero wrap">
-      <h1 class="hero__title">I build web applications end to end, then keep them running.</h1>
+      <h1 class="hero__title" id="headline">I build web applications end to end, then keep them running.</h1>
       <div class="hero__intro">
-        <p>I'm Akram, a full-stack developer and engineering apprentice at Polytech Marseille. My main project is an online print shop that has taken real orders since December 2026. I wrote the store, the payments, the link to the printer and the setup of the server it all runs on.</p>
+        <p>I'm Akram, a full-stack developer and engineering apprentice at Polytech Marseille. I like owning the whole thing: the interface people click on, the API behind it, the database and the server it runs on. My biggest project so far is a web-to-print shop for a print agency, built from scratch.</p>
         <p class="hero__links">
-          <a href="https://github.com/AkramBOUHRAOUA" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/akram-bouhraoua-a011543a9/" target="_blank" rel="noopener">LinkedIn</a>
-          <a href="mailto:akrambouhraoua123@gmail.com">Email</a>
+          <a class="ul" href="https://github.com/AkramBOUHRAOUA" target="_blank" rel="noopener">GitHub</a>
+          <a class="ul" href="https://www.linkedin.com/in/akram-bouhraoua-a011543a9/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="ul" href="mailto:akrambouhraoua123@gmail.com">Email</a>
         </p>
       </div>
 
       <figure class="trace" id="trace">
         <figcaption class="trace__head">
-          <span>What happens to one order on bmgraphic.fr, in the order the server sees it.</span>
-          <button class="trace__replay" id="replay" type="button" hidden>Replay</button>
+          <span>How an order moves through the print shop's back end, step by step.</span>
+          <button class="chip" id="replay" type="button" hidden>Replay</button>
         </figcaption>
         <ol class="trace__list">
           <li><time>0:00</time><code>POST /api/quotes</code><span>Price fetched from the printer's API, margin and VAT added, cached for the next customer</span></li>
@@ -55,7 +60,7 @@
           <li><time>2:37</time><code>realisaprint.create_order</code><span>Order placed with the printer, no one has to copy it by hand</span></li>
           <li><time>2:49</time><code>ftp put /&lt;ref&gt;/</code><span>Print files uploaded to the order's folder</span></li>
           <li><time>2:50</time><code>invoiceninja.invoice</code><span>Invoice numbered and copied to the accounting tool</span></li>
-          <li class="trace__last"><time>+2 days</time><code>xml tracking</code><span>The printer reports the parcel shipped, the customer gets an email</span></li>
+          <li><time>+2 days</time><code>xml tracking</code><span>The printer reports the parcel shipped, the customer gets an email</span></li>
         </ol>
       </figure>
     </section>
@@ -67,24 +72,28 @@
         <header class="case__head">
           <div>
             <h3 class="case__name">BMGRAPHIC online print shop</h3>
-            <p class="case__meta"><span class="live" aria-hidden="true"></span>In production at bmgraphic.fr since December 2026</p>
+            <p class="case__meta">Web-to-print shop built for a print and communication agency</p>
           </div>
           <p class="case__links">
-            <a href="https://bmgraphic.fr" target="_blank" rel="noopener">Visit the shop</a>
-            <a href="https://github.com/AkramBOUHRAOUA/bmgraphic-site" target="_blank" rel="noopener">Source code</a>
+            <a class="ul" href="https://bmgraphic.fr" target="_blank" rel="noopener">Visit the shop</a>
+            <a class="ul" href="https://github.com/AkramBOUHRAOUA/bmgraphic-site" target="_blank" rel="noopener">Source code</a>
           </p>
         </header>
 
-        <a class="shot" href="https://bmgraphic.fr" target="_blank" rel="noopener">
-          <img src="img/bmgraphic.webp" alt="Home page of bmgraphic.fr" width="1440" height="790" loading="lazy">
-        </a>
+        <div class="frame" data-tilt>
+          <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame__url">bmgraphic.fr</span></div>
+          <a class="frame__shot" href="https://bmgraphic.fr" target="_blank" rel="noopener">
+            <img src="img/bmgraphic.webp" alt="Home page of bmgraphic.fr" width="1440" height="790" loading="lazy">
+          </a>
+          <span class="frame__shine" aria-hidden="true"></span>
+        </div>
 
         <div class="case__body">
           <div class="case__story">
-            <p>BMGRAPHIC is a small print and communication agency in Marseille. They wanted to sell printed products online without running a press themselves, so the shop sits on top of Realisaprint, a print-on-demand supplier with an API. Customers pick a product, configure it, upload their files and pay. The printer receives the order, prints it and ships it under BMGRAPHIC's name.</p>
-            <p>I built it from the first sketch to the production server, and I still look after it.</p>
+            <p>BMGRAPHIC is a small print and communication agency. They wanted to sell printed products online without running a press themselves, so the shop sits on top of Realisaprint, a print-on-demand supplier with an API. Customers pick a product, configure it, upload their files and pay. The printer receives the order, prints it and ships it under BMGRAPHIC's name.</p>
+            <p>I built it from the first sketch to the server it runs on: the storefront, the admin area, the integrations and the deployment.</p>
           </div>
-          <dl class="case__facts">
+          <dl class="facts">
             <div><dt>Back end</dt><dd>Node.js, Express, SQLite, EJS views</dd></div>
             <div><dt>Integrations</dt><dd>Realisaprint API and FTP, Mollie, Invoice Ninja, Nodemailer</dd></div>
             <div><dt>Infrastructure</dt><dd>Docker, Caddy, a hardened VPS, encrypted nightly backups</dd></div>
@@ -118,29 +127,43 @@
       <article class="case case--side">
         <div class="case__text">
           <h3 class="case__name">Cadence</h3>
-          <p class="case__meta">Desktop app, open source, v1.1</p>
+          <p class="case__meta">Desktop app, open source</p>
           <p>A study planner I wrote for myself. It reads my class timetable from an iCal link and my course notes from Obsidian, then fills the free gaps in my week with study sessions. If I skip one, it gets moved to the next slot that works, and chapters I've finished come back for short reviews.</p>
           <p>Electron with a small Node core and no front-end framework, tested with <code>node:test</code>, packaged as a .deb and an AppImage.</p>
           <p class="case__links">
-            <a href="https://github.com/AkramBOUHRAOUA/cadence" target="_blank" rel="noopener">Source code</a>
-            <a href="https://github.com/AkramBOUHRAOUA/cadence/releases" target="_blank" rel="noopener">Download</a>
+            <a class="ul" href="https://github.com/AkramBOUHRAOUA/cadence" target="_blank" rel="noopener">Source code</a>
+            <a class="ul" href="https://github.com/AkramBOUHRAOUA/cadence/releases" target="_blank" rel="noopener">Download</a>
           </p>
         </div>
-        <a class="shot" href="https://github.com/AkramBOUHRAOUA/cadence" target="_blank" rel="noopener">
-          <img src="img/cadence.webp" alt="Cadence's weekly planner, with classes and study sessions" width="1600" height="913" loading="lazy">
-        </a>
+        <div class="frame" data-tilt>
+          <div class="frame__bar" aria-hidden="true"><i></i><i></i><i></i><span class="frame__url">Cadence</span></div>
+          <a class="frame__shot" href="https://github.com/AkramBOUHRAOUA/cadence" target="_blank" rel="noopener">
+            <img src="img/cadence.webp" alt="Cadence's weekly planner, with classes and study sessions" width="1600" height="913" loading="lazy">
+          </a>
+          <span class="frame__shine" aria-hidden="true"></span>
+        </div>
       </article>
 
       <div class="more">
-        <h3 class="more__title">Smaller projects</h3>
-        <p class="more__intro">Mostly from my studies. Each link goes to the code.</p>
+        <div class="more__head">
+          <div>
+            <h3 class="more__title">Smaller projects</h3>
+            <p class="more__intro">Mostly from my studies. Each one links to its code.</p>
+          </div>
+          <div class="filters" id="filters" role="group" aria-label="Filter projects">
+            <button class="chip" type="button" data-cat="all" aria-pressed="true">All</button>
+            <button class="chip" type="button" data-cat="systems" aria-pressed="false">Systems</button>
+            <button class="chip" type="button" data-cat="web" aria-pressed="false">Web and apps</button>
+            <button class="chip" type="button" data-cat="data" aria-pressed="false">Data</button>
+          </div>
+        </div>
         <ul class="more__list" id="projects"></ul>
       </div>
     </section>
 
     <section class="block wrap" id="experience" aria-labelledby="exp-title">
       <h2 class="block__title" id="exp-title">Experience</h2>
-      <ol class="timeline">
+      <ol class="timeline" id="timeline">
         <li>
           <p class="timeline__when">Sept 2026 to now</p>
           <div>
@@ -191,34 +214,39 @@
       <div class="about">
         <div class="about__text">
           <p>I like software that holds up once real people use it. Most of what I've learnt came from the gap between "it works on my machine" and "a customer paid at 11 pm and the order has to reach the printer": logs, retries, backups, and reading API docs more carefully than I'd like.</p>
-          <p>At school I lean towards systems. My research internship was on distributed algorithms, and some of my favourite course projects are a compiler down to x86 assembly and a small OS scheduler in C.</p>
-          <p>I speak Arabic, French and English.</p>
+          <p>I care about the front end just as much: spacing, states, keyboard focus, what a page does while it waits. This site is plain HTML, CSS and JavaScript, including the dot field behind it.</p>
+          <p>At school I lean towards systems. My research internship was on distributed algorithms, and some of my favourite course projects are a compiler down to x86 assembly and a small OS scheduler in C. I speak Arabic, French and English.</p>
         </div>
-        <dl class="tools">
+        <dl class="facts">
           <div><dt>Languages</dt><dd>JavaScript, Python, Java, C, SQL</dd></div>
-          <div><dt>Web</dt><dd>Node.js, Express, Flask, React, HTML and CSS, REST APIs</dd></div>
-          <div><dt>Data</dt><dd>SQLite, relational modelling, pandas, scikit-learn</dd></div>
+          <div><dt>Front end</dt><dd>HTML, CSS, React, Tailwind, Canvas, accessibility</dd></div>
+          <div><dt>Back end</dt><dd>Node.js, Express, Flask, REST APIs, SQLite</dd></div>
           <div><dt>Ops</dt><dd>Linux, Docker, Caddy, Git, SSH, backups</dd></div>
           <div><dt>Desktop</dt><dd>Electron, JavaFX</dd></div>
+          <div><dt>Data</dt><dd>pandas, scikit-learn</dd></div>
         </dl>
       </div>
     </section>
 
     <section class="contact wrap" id="contact" aria-labelledby="contact-title">
       <h2 class="contact__title" id="contact-title">Looking for a developer, an apprentice or an intern? Write to me.</h2>
-      <a class="contact__mail" href="mailto:akrambouhraoua123@gmail.com">akrambouhraoua123@gmail.com</a>
+      <div class="contact__mailrow">
+        <a class="contact__mail" href="mailto:akrambouhraoua123@gmail.com">akrambouhraoua123@gmail.com</a>
+        <button class="chip" id="copy" type="button" data-mail="akrambouhraoua123@gmail.com">Copy</button>
+        <span class="sr" id="copyStatus" aria-live="polite"></span>
+      </div>
       <p class="contact__links">
-        <a href="https://www.linkedin.com/in/akram-bouhraoua-a011543a9/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/AkramBOUHRAOUA" target="_blank" rel="noopener">GitHub</a>
+        <a class="ul" href="https://www.linkedin.com/in/akram-bouhraoua-a011543a9/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="ul" href="https://github.com/AkramBOUHRAOUA" target="_blank" rel="noopener">GitHub</a>
       </p>
     </section>
   </main>
 
   <footer class="foot wrap">
     <p>© <span id="year">2026</span> Akram Bouhraoua</p>
-    <p>Plain HTML, CSS and a few lines of JavaScript. Last updated in December 2026.</p>
+    <p>Plain HTML, CSS and JavaScript. Move your mouse or click the background.</p>
   </footer>
 
-  <script src="js/site.js" defer></script>
+  <script type="module" src="js/site.js"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@ My portfolio: who I am, what I've built and how to reach me.
 
 **Live:** https://akrambouhraoua.github.io
 
-It's a single static page, written in plain HTML and CSS with a few lines of JavaScript for the project list and the order trace at the top. No framework and no build step, so it loads fast and GitHub Pages serves it as is.
+It's a single static page, written in plain HTML and CSS with plain JavaScript for the interactive parts: the dot field in the background, the order trace, the project filters and the scroll effects. No framework and no build step, so it loads fast and GitHub Pages serves it as is.
 
 ## Run locally
 
