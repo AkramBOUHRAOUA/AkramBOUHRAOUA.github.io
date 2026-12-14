@@ -1,15 +1,10 @@
 # akrambouhraoua.github.io
 
-My portfolio, built as a flight through space: scroll to travel from one step of my path to the next.
+My portfolio: who I am, what I've built and how to reach me.
 
 **Live:** https://akrambouhraoua.github.io
 
-- One procedural planet per step (university, BMGRAPHIC, LIS lab, now the Port of Marseille Fos), an asteroid belt for my projects, a star constellation for my skills and a black hole for contact
-- Planets, nebula, accretion disk and gravitational lensing are written as GLSL shaders with three.js; no image files
-- Scrolling slows down and settles on each step, so nothing gets skipped
-- Optional generated ambient sound with the Web Audio API
-- Plain HTML, CSS and JavaScript modules: no build step, no framework
-- Responsive, with a reduced-motion mode and a fallback when WebGL is not available
+It's a single static page, written in plain HTML and CSS with a few lines of JavaScript for the project list and the order trace at the top. No framework and no build step, so it loads fast and GitHub Pages serves it as is.
 
 ## Run locally
 
